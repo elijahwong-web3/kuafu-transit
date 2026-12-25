@@ -5,7 +5,7 @@ title: Privacy Policy — 夸父追車 HKTransit
 
 # Privacy Policy
 
-<p class="meta">Last updated: 23 December 2026 · Applies to: the 夸父追車 HKTransit applications for iPhone and Apple Watch, including their widgets and watch-face complications, and this page.</p>
+<p class="meta">Last updated: 25 December 2026 · Applies to: the 夸父追車 HKTransit applications for iPhone and Apple Watch, including their widgets and watch-face complications, and this page.</p>
 
 ## 1 Who we are
 
@@ -21,36 +21,39 @@ We have designed 夸父追車 so that we do not receive your information in the 
 - contains no advertising, and no third-party analytics or tracking SDKs — we do not build usage profiles, we do not use cookies inside the App, and we do not sell or share personal data (we have none to sell or share);
 - operates no server of its own — the favourites, settings and history you keep in the App are stored on your device and are never uploaded to a server operated by us.
 
-The App does connect to the internet to obtain public transport data, map data and walking routes, as described in sections 5 and 6. Those requests go directly from your device to the relevant public or third-party service, not to us.
+The App does connect to the internet to obtain public transport data and map data, as described in sections 5 and 6. Those requests go directly from your device to the relevant public or third-party service, not to us. Walking routes used in trip planning are calculated on your device.
 
 ## 3 Where your data is stored
 
 The information you create in the App stays on your device:
 
-- **Favourites** — the stops you save are stored in the App’s local data directory on your iPhone, together with a cached copy of the public stop and route catalogue (which the App refreshes about every 7 days).
+- **Favourites** — the stops and routes you save are stored in the App’s local data directory on your iPhone, together with a cached copy of the public stop and route catalogue (which the App refreshes about every 7 days).
 - **Settings** — your appearance choice, the sort order of your favourites list, your emergency-traffic notification preference and whether you have dismissed the notification explanation card are stored locally in the App’s settings storage (UserDefaults).
 - **Trip planner destination history** — when you choose a destination in the trip planner, its name, address description and coordinates are saved locally in UserDefaults so you can pick it again. Up to the 12 most recent destinations are kept. Choosing “current location” as a destination is not recorded. You can delete this history at any time with the “清除” (Clear) button in the planner.
 - **Shared storage for widgets and Apple Watch** — to show your favourites in the iPhone widgets, the Apple Watch app and watch-face complications, the App copies your favourites (including each stop’s name, route and stop coordinates), your pinned or chosen stop and your favourite display mode into a shared storage area on your device (an App Group) that only the App, its widgets and its watch app can read. When automatic “nearby fastest” display is used, the widgets and watch may also keep the most recent location they read, with its time, in this shared storage, and use it for up to 15 minutes if a new location is not available.
+- **Boarding and alighting footprints** — when a ride is recorded, the App saves the boarding or alighting stop, the route, the time, and the stop coordinates in a file in the App’s documents folder on your iPhone. These records stay on your device and are used to show your footprint history and which stops you have already visited. You can delete an individual record, or clear all footprint records, in the App.
 - **Map files** — map overlay data used to draw the map is kept in the App’s temporary folder.
 
 None of this information is uploaded to a server operated by us.
 
-You control this information. You can remove individual favourite stops in the App, clear the destination history in the planner, and change or reset settings. Deleting the App from your iPhone removes its local cache, favourites, history and settings. Data synced to Apple Watch is removed when you delete the watch app or clear its storage.
+You control this information. You can remove individual favourite stops in the App, clear the destination history in the planner, delete or clear boarding and alighting footprint records, and change or reset settings. Deleting the App from your iPhone removes its local cache, favourites, history, footprint records and settings. Data synced to Apple Watch is removed when you delete the watch app or clear its storage.
 
 ## 4 Location
 
-Location is optional. If you allow it, the App reads your location only while it is in use, for these purposes:
+Location is optional. If you allow it, the App uses your location for these purposes:
 
 - finding nearby stops and showing nearby stops on the map;
 - using your current location as the starting point in the trip planner;
-- sorting your favourites by distance; and
-- in automatic “nearby fastest” mode, choosing the favourite stop near you (within about 500 metres) whose next departure is soonest.
+- sorting your favourites by distance;
+- in automatic “nearby fastest” mode, choosing the favourite stop near you (within about 500 metres) whose next departure is soonest;
+- finding the nearest stop where you can board a saved route; and
+- after you board and choose an alighting reminder, checking your position near the expected alighting time.
 
 The Apple Watch app and watch-face complications, and the iPhone widgets that support automatic mode, may also read the location while in use when automatic “nearby fastest” display is turned on. Widgets read location only where you have allowed the App’s location to be used by widgets.
 
-Your location is used on your device to work out distances and nearby stops. It is not sent to us. If you use your current location as the trip planner’s starting point and then view a walking route, the start and end coordinates of that walking section are sent to the routing services described in section 6.
+Your location is used on your device to work out distances and nearby stops. It is not sent to us. The alighting reminder normally uses the trip’s time estimate. It checks location about 8 minutes before the estimated alighting time, and about once a minute during the last 5 minutes. If you allow background location, those checks can continue while the App is not in the foreground. If location is unavailable, the reminder keeps using the time estimate. Location checks stop when the ride ends.
 
-If location permission is not granted, location cannot be obtained, or you are outside Hong Kong, nearby stops and the map use Mong Kok as a default position; automatic favourite display falls back to your chosen stop; and sorting by distance keeps the default order. You can turn location permission off at any time in the iOS or watchOS Settings app.
+If location permission is not granted, location cannot be obtained, or you are outside Hong Kong, nearby stops and the map use Mong Kok as a default position; automatic favourite display falls back to your chosen stop; sorting by distance keeps the default order; and a saved route uses the last stop or the starting stop of that direction, rather than treating Mong Kok as your location. You can turn location permission off at any time in the iOS or watchOS Settings app.
 
 ## 5 Network requests for transport data
 
@@ -72,11 +75,12 @@ The App may also refresh Transport Department traffic news in the background, us
 
 - **Map tiles and fonts** — the map is drawn with the open-source MapLibre library. Map tiles and map fonts are loaded from OpenFreeMap (tiles.openfreemap.org), which receives ordinary connection information such as your IP address when the map loads.
 - **Place search** — when you search for a starting point or destination in the trip planner, the App first searches the stop catalogue stored on your device, and also sends the text you type to Apple Maps search (Apple’s MapKit) to find places in Hong Kong. Apple handles that search under [Apple’s Privacy Policy](https://www.apple.com/legal/privacy/).
-- **Walking routes** — when a walking section of a planned trip is shown, the App first asks Apple Maps (MapKit) for a walking route, which involves sending the start and end coordinates of that walking section to Apple. If Apple Maps does not return a usable route, the App sends those coordinates to OpenStreetMap-based walking-route services (routing.openstreetmap.de, and if needed router.project-osrm.org), identifying the App with the user-agent “HKTransit-iOS/1.0”. If no route can be obtained, the App estimates the walking time from the straight-line distance on your device.
+- **Walking routes** — walking distance, transfer walks and the three-dimensional walking path in trip planning are calculated on your device, using the pedestrian network bundled with the App. That network covers footbridges, tunnels, indoor mall passages, lifts, escalators and stairs, and supports the “fastest walk”, “sheltered” and “step-free” preferences. This calculation does not send your start and end coordinates to a walking-route service. If a real walking path cannot be found, the App does not replace it with a straight-line distance. Only if you tap “步行導航” (walking directions) to open that walking section in Apple Maps are those coordinates passed to Apple Maps. Apple handles Apple Maps under [Apple’s Privacy Policy](https://www.apple.com/legal/privacy/).
+- **Toilets** — public toilet and mall toilet information shown on the map comes from a list bundled with the App. Looking up those toilets does not send your location to us.
 
 ## 7 Notifications
 
-Notifications are optional and are created locally on your device. There is no push-notification server operated by us. If you allow notifications and keep “接收緊急交通消息” (receive emergency traffic news) turned on, the App checks Transport Department special traffic news and shows a local notification for new emergency notices, limited to road incidents, strong-wind management, or notices whose content is marked as urgent. The App stores locally whether this preference is on and identifiers of notices already shown, so the same notice is not shown twice. You can turn the preference off in the App’s settings, decline the permission, or turn notifications off later in iOS Settings.
+Notifications are optional and are created locally on your device. There is no push-notification server operated by us. If you allow notifications and keep “接收緊急交通消息” (receive emergency traffic news) turned on, the App checks Transport Department special traffic news and shows a local notification for new emergency notices, limited to road incidents, strong-wind management, or notices whose content is marked as urgent. The App stores locally whether this preference is on and identifiers of notices already shown, so the same notice is not shown twice. Ride tracking and alighting reminders can also show local notifications, including on the Lock Screen and in the Dynamic Island. These notifications are created on your device. You can turn the preference off in the App’s settings, decline the permission, or turn notifications off later in iOS Settings.
 
 ## 8 Apple Watch and widgets
 
@@ -90,7 +94,7 @@ Apple (through App Store Connect) may make available to us limited reports such 
 
 ## 10 Third-party components
 
-The App uses the open-source MapLibre library to display the map; as described in section 6, map tiles and fonts are loaded from OpenFreeMap. Typefaces used for the App’s interface are bundled with it. The App relies on Apple system frameworks, including Core Location, MapKit, UserNotifications, WidgetKit and WatchConnectivity. The public data sources and routing services described above are operated by third parties and handle requests under their own practices. If a future version of the App introduces any feature that would transmit your data to us or use it for a new purpose, we will update this policy and, where appropriate, ask for your consent before that feature is used.
+The App uses the open-source MapLibre library to display the map; as described in section 6, map tiles and fonts are loaded from OpenFreeMap. Typefaces used for the App’s interface are bundled with it. The App relies on Apple system frameworks, including Core Location, MapKit, UserNotifications, WidgetKit and WatchConnectivity. The public data sources and map services described above are operated by third parties and handle requests under their own practices. If a future version of the App introduces any feature that would transmit your data to us or use it for a new purpose, we will update this policy and, where appropriate, ask for your consent before that feature is used.
 
 ## 11 This page
 
@@ -100,7 +104,7 @@ If you email us, your message goes straight to our inbox and is used only to res
 
 ## 12 Security
 
-Because the information you keep in the App stays on your own devices, its security depends primarily on the security of those devices. We recommend keeping iOS and watchOS up to date and protecting your iPhone with a strong passcode, Face ID or Touch ID. Requests made by the App to transport, map and routing services are sent over encrypted HTTPS connections where those services support it.
+Because the information you keep in the App stays on your own devices, its security depends primarily on the security of those devices. We recommend keeping iOS and watchOS up to date and protecting your iPhone with a strong passcode, Face ID or Touch ID. Requests made by the App to transport and map services are sent over encrypted HTTPS connections where those services support it.
 
 ## 13 Children
 
